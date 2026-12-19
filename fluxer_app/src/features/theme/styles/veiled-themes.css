@@ -1,0 +1,573 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Veiled selectable base themes (new file in the Veiled layer).
+ *
+ * Stov:   near-black cold grey-green surfaces, blood-red highlights, square corners.
+ * Threap: black and gold, gold shimmer on the active server / avatar ring.
+ *
+ * Imported after generated/color-system.css in src/index.tsx. The html.theme-* selectors
+ * outrank the :root defaults in color-system.css and the instance branding custom CSS
+ * (theme/veiled.css), which is still served and applied on top. The --vl-* declarations
+ * bridge the instance custom CSS onto the base palette so its accent rules follow the
+ * theme; the stock Fluxer UI uses the design tokens above them. */
+
+html.theme-stov {
+	/* surfaces */
+	--background-primary: hsl(162, calc(20% * var(--saturation-factor)), 3.2%);
+	--background-secondary: hsl(162, calc(20% * var(--saturation-factor)), 6.2%);
+	--background-secondary-lighter: hsl(162, calc(19% * var(--saturation-factor)), 8%);
+	--background-secondary-alt: hsl(162, calc(19% * var(--saturation-factor)), 9.2%);
+	--background-tertiary: hsl(162, calc(18% * var(--saturation-factor)), 12.5%);
+	--background-channel-header: hsl(162, calc(18% * var(--saturation-factor)), 11%);
+	--guild-list-foreground: hsl(162, calc(18% * var(--saturation-factor)), 12%);
+	--background-header-secondary: hsl(162, calc(18% * var(--saturation-factor)), 14.4%);
+	--background-header-primary: hsl(162, calc(18% * var(--saturation-factor)), 14.4%);
+	--background-textarea: hsl(162, calc(18% * var(--saturation-factor)), 10.2%);
+	--background-header-primary-hover: hsl(162, calc(18% * var(--saturation-factor)), 19%);
+	--guilds-layout-item-bg: hsl(162, calc(18% * var(--saturation-factor)), 12.5%);
+	--guild-badge-surface: var(--background-secondary);
+	--composer-surface-color: var(--background-secondary);
+	--form-surface-background: var(--background-secondary-alt);
+
+	/* text */
+	--text-primary: hsl(162, calc(12% * var(--saturation-factor)), 95%);
+	--text-chat: hsl(162, calc(12% * var(--saturation-factor)), 93.5%);
+	--text-secondary: hsl(162, calc(13% * var(--saturation-factor)), 86%);
+	--text-chat-muted: hsl(162, calc(13% * var(--saturation-factor)), 78%);
+	--text-primary-muted: hsl(162, calc(13% * var(--saturation-factor)), 78%);
+	--text-tertiary: hsl(162, calc(13% * var(--saturation-factor)), 70%);
+	--text-tertiary-secondary: hsl(162, calc(12% * var(--saturation-factor)), 62%);
+	--text-tertiary-muted: hsl(162, calc(12% * var(--saturation-factor)), 58%);
+	--text-link: hsl(162, calc(40% * var(--saturation-factor)), 76%);
+
+	/* blood-red highlights */
+	--brand-primary: hsl(356, calc(78% * var(--saturation-factor)), 41%);
+	--brand-secondary: hsl(356, calc(70% * var(--saturation-factor)), 34%);
+	--brand-primary-light: hsl(356, calc(100% * var(--saturation-factor)), 78%);
+	--brand-primary-fill: #ffffff;
+	--brand-primary-shade: #000000;
+	--brand-primary-pressed: color-mix(in srgb, var(--brand-primary) 90%, var(--brand-primary-shade));
+	--brand-primary-foreground: hsl(356, calc(100% * var(--saturation-factor)), 74%);
+	--brand-primary-light-fill: #2a0608;
+	--brand-tint: color-mix(in srgb, var(--brand-primary) 32%, var(--background-secondary) 68%);
+	--brand-tint-hover: color-mix(in srgb, var(--brand-primary) 44%, var(--background-secondary) 56%);
+	--brand-tint-border: var(--brand-primary);
+	--text-on-brand-primary: #ffffff;
+	--text-on-brand-primary-light: #2a0608;
+	--text-on-brand-tint: #ffffff;
+	--accent-primary: var(--brand-primary);
+	--accent-info: var(--text-link);
+	--accent-purple: hsl(160, calc(24% * var(--saturation-factor)), 64%);
+	--plutonium: var(--brand-primary);
+	--plutonium-hover: var(--brand-secondary);
+	--plutonium-text: var(--text-on-brand-primary);
+	--plutonium-icon: hsl(356, calc(80% * var(--saturation-factor)), 55%);
+	--invite-verified-icon-color: var(--text-on-brand-primary);
+
+	/* status and alerts */
+	--status-online: hsl(162, calc(55% * var(--saturation-factor)), 50%);
+	--status-idle: hsl(44, calc(60% * var(--saturation-factor)), 58%);
+	--status-dnd: hsl(356, calc(80% * var(--saturation-factor)), 64%);
+	--status-offline: hsl(162, calc(10% * var(--saturation-factor)), 60%);
+	--status-danger: hsl(356, calc(78% * var(--saturation-factor)), 64%);
+	--status-warning: var(--status-idle);
+	--text-warning: hsl(44, calc(60% * var(--saturation-factor)), 62%);
+	--alert-note-color: var(--text-link);
+	--alert-tip-color: var(--status-online);
+	--alert-important-color: var(--accent-purple);
+	--alert-warning-color: var(--text-warning);
+	--alert-caution-color: hsl(356, calc(85% * var(--saturation-factor)), 66%);
+
+	/* modifiers and borders */
+	--panel-control-bg: color-mix(in srgb, var(--background-secondary-alt) 90%, hsl(162, calc(10% * var(--saturation-factor)), 1%) 10%);
+	--panel-control-border: hsla(162, calc(18% * var(--saturation-factor)), 60%, 0.4);
+	--panel-control-divider: hsla(162, calc(18% * var(--saturation-factor)), 50%, 0.32);
+	--panel-control-highlight: hsla(0, 0%, 100%, 0.04);
+	--background-modifier-hover: hsla(162, calc(16% * var(--saturation-factor)), 100%, 0.05);
+	--background-modifier-selected: hsla(162, calc(20% * var(--saturation-factor)), 100%, 0.1);
+	--background-modifier-accent: hsla(162, calc(18% * var(--saturation-factor)), 70%, 0.18);
+	--background-modifier-accent-focus: hsla(162, calc(18% * var(--saturation-factor)), 70%, 0.28);
+	--border-color: hsla(162, calc(18% * var(--saturation-factor)), 55%, 0.24);
+	--border-color-hover: hsla(162, calc(18% * var(--saturation-factor)), 60%, 0.36);
+	--border-color-focus: hsla(356, calc(90% * var(--saturation-factor)), 65%, 0.6);
+	--floating-surface-ring-color: hsla(162, calc(18% * var(--saturation-factor)), 65%, 0.35);
+	--floating-surface-ring-color-strong: hsla(162, calc(18% * var(--saturation-factor)), 70%, 0.6);
+	--focus-primary: hsl(356, calc(100% * var(--saturation-factor)), 70%);
+	--user-area-divider-color: color-mix(in srgb, var(--background-modifier-hover) 70%, transparent);
+	--scrollbar-thumb-bg: hsla(162, calc(16% * var(--saturation-factor)), 60%, 0.4);
+	--scrollbar-thumb-bg-hover: hsla(162, calc(16% * var(--saturation-factor)), 66%, 0.7);
+	--scrollbar-track-bg: transparent;
+
+	/* controls and buttons */
+	--control-button-normal-bg: transparent;
+	--control-button-normal-text: var(--text-primary-muted);
+	--control-button-hover-bg: hsl(162, calc(18% * var(--saturation-factor)), 17%);
+	--control-button-hover-text: var(--text-primary);
+	--control-button-active-bg: hsl(162, calc(18% * var(--saturation-factor)), 20%);
+	--control-button-active-text: var(--text-primary);
+	--control-button-danger-text: hsl(356, calc(80% * var(--saturation-factor)), 66%);
+	--control-button-danger-hover-bg: hsl(356, calc(60% * var(--saturation-factor)), 16%);
+	--interactive-muted: hsl(162, calc(12% * var(--saturation-factor)), 55%);
+	--interactive-active: hsl(162, calc(12% * var(--saturation-factor)), 96%);
+	--button-primary-fill: hsl(160, calc(45% * var(--saturation-factor)), 33%);
+	--button-primary-active-fill: hsl(160, calc(50% * var(--saturation-factor)), 28%);
+	--button-primary-text: #ffffff;
+	--button-secondary-fill: hsla(162, calc(16% * var(--saturation-factor)), 100%, 0.08);
+	--button-secondary-active-fill: hsla(162, calc(16% * var(--saturation-factor)), 100%, 0.14);
+	--button-secondary-text: hsl(162, calc(12% * var(--saturation-factor)), 95%);
+	--button-secondary-active-text: var(--button-secondary-text);
+	--button-danger-fill: hsl(356, calc(78% * var(--saturation-factor)), 44%);
+	--button-danger-active-fill: hsl(356, calc(78% * var(--saturation-factor)), 38%);
+	--button-danger-text: #ffffff;
+	--button-danger-outline-border: 1px solid hsl(356, calc(78% * var(--saturation-factor)), 56%);
+	--button-danger-outline-text: #ffffff;
+	--button-danger-outline-active-fill: hsl(356, calc(78% * var(--saturation-factor)), 44%);
+	--button-danger-outline-active-border: transparent;
+	--button-ghost-text: hsl(162, calc(12% * var(--saturation-factor)), 95%);
+	--button-inverted-fill: hsl(162, calc(12% * var(--saturation-factor)), 95%);
+	--button-inverted-text: hsl(162, calc(18% * var(--saturation-factor)), 5%);
+	--button-outline-border: 1px solid hsla(162, 18%, 70%, 0.35);
+	--button-outline-text: hsl(162, calc(12% * var(--saturation-factor)), 95%);
+	--button-outline-active-fill: hsla(162, 16%, 100%, 0.12);
+	--button-outline-active-border: 1px solid hsla(162, 18%, 70%, 0.5);
+
+	/* code and markup */
+	--code-text: color-mix(in srgb, var(--text-secondary) 86%, hsl(162, calc(30% * var(--saturation-factor)), 90%) 14%);
+	--text-code: var(--code-text);
+	--code-muted: color-mix(in srgb, var(--text-code) 42%, var(--text-tertiary) 58%);
+	--code-inline-bg: color-mix(in srgb, var(--background-secondary-alt) 88%, var(--background-tertiary) 12%);
+	--bg-code: var(--code-inline-bg);
+	--code-block-bg: color-mix(in srgb, var(--background-secondary-alt) 92%, var(--background-primary) 8%);
+	--bg-code-block: var(--code-block-bg);
+	--code-block-border: color-mix(in srgb, var(--border-color) 90%, var(--text-code) 10%);
+	--code-block-highlight: color-mix(in srgb, var(--text-primary) 10%, transparent);
+	--text-selection: hsla(356, calc(78% * var(--saturation-factor)), 45%, 0.35);
+	--markup-mention-text: hsl(356, calc(100% * var(--saturation-factor)), 76%);
+	--markup-mention-fill: color-mix(in srgb, var(--markup-mention-text) 18%, transparent);
+	--markup-mention-border: hsla(356, calc(90% * var(--saturation-factor)), 60%, 0.4);
+	--markup-jump-link-text: var(--text-link);
+	--markup-jump-link-fill: color-mix(in srgb, var(--text-link) 12%, transparent);
+	--markup-jump-link-hover-fill: color-mix(in srgb, var(--text-link) 20%, transparent);
+	--markup-everyone-text: hsl(162, calc(40% * var(--saturation-factor)), 78%);
+	--markup-everyone-fill: color-mix(in srgb, hsl(162, calc(40% * var(--saturation-factor)), 78%) 18%, transparent);
+	--markup-everyone-border: hsla(162, calc(40% * var(--saturation-factor)), 78%, 0.3);
+	--markup-here-text: hsl(44, calc(60% * var(--saturation-factor)), 70%);
+	--markup-here-fill: color-mix(in srgb, hsl(44, calc(60% * var(--saturation-factor)), 70%) 18%, transparent);
+	--markup-here-border: hsla(44, calc(60% * var(--saturation-factor)), 70%, 0.3);
+	--markup-interactive-hover-text: var(--text-link);
+	--markup-interactive-hover-fill: color-mix(in srgb, var(--text-link) 30%, transparent);
+
+	/* alias tokens */
+	--bg-primary: var(--background-primary);
+	--bg-secondary: var(--background-secondary);
+	--bg-tertiary: var(--background-tertiary);
+	--bg-hover: var(--background-modifier-hover);
+	--bg-active: var(--background-modifier-selected);
+	--bg-blockquote: var(--background-secondary-alt);
+	--bg-table-header: var(--background-tertiary);
+	--bg-table-row-odd: var(--background-primary);
+	--bg-table-row-even: var(--background-secondary);
+	--accent-success: var(--status-online);
+	--accent-warning: var(--status-idle);
+	--accent-danger: var(--status-dnd);
+
+	/* square corners */
+	--radius-sm: 0;
+	--radius-md: 0;
+	--radius-lg: 0;
+	--radius-xl: 0;
+	--radius-2xl: 0;
+	--media-border-radius: 0;
+	--footer-box-radius: 0;
+	--folder-radius: 0;
+	--spoiler-border-radius: 0;
+	--outline-frame-radius-native: 0;
+
+	/* instance custom CSS bridge (theme/veiled.css) */
+	--vl-ground: #070a09;
+	--vl-panel: #0d1311;
+	--vl-panel2: #131c19;
+	--vl-panel3: #1a2622;
+	--vl-ink: #f1f4f3;
+	--vl-ink2: #c0ceca;
+	--vl-ink3: #93aaa3;
+	--vl-pink: #ba1722;
+	--vl-pinkhi: #ff7a83;
+	--vl-cyan: #a9dacc;
+	--vl-violet: #8db9ab;
+	--vl-acid: #d7e5df;
+	--vl-amber: #d4b254;
+	--vl-grad: linear-gradient(90deg, #a9dacc, #8db9ab 45%, #ba1722);
+	--vl-rule: rgba(141, 185, 171, 0.36);
+	--vl-rule-hi: rgba(169, 218, 204, 0.62);
+	--vl-cyan-rule: rgba(169, 218, 204, 0.55);
+	--vl-glow-p: 0 0 10px rgba(186, 23, 34, 0.6), 0 0 24px rgba(186, 23, 34, 0.3);
+	--vl-glow-c: 0 0 10px rgba(169, 218, 204, 0.45), 0 0 22px rgba(169, 218, 204, 0.2);
+	--vl-glow-v: 0 0 10px rgba(141, 185, 171, 0.4), 0 0 22px rgba(141, 185, 171, 0.2);
+	--vl-sel: linear-gradient(90deg, rgba(186, 23, 34, 0.88), rgba(27, 40, 36, 0.4));
+	--vl-in: rgba(169, 218, 204, 0.07);
+	--vl-in-pink: rgba(186, 23, 34, 0.18);
+	--vl-on-pink: #ffffff;
+}
+
+html.theme-threap {
+	/* black surfaces with a warm cast */
+	--background-primary: hsl(40, calc(22% * var(--saturation-factor)), 2.6%);
+	--background-secondary: hsl(40, calc(22% * var(--saturation-factor)), 4.8%);
+	--background-secondary-lighter: hsl(40, calc(22% * var(--saturation-factor)), 6.4%);
+	--background-secondary-alt: hsl(40, calc(24% * var(--saturation-factor)), 7.6%);
+	--background-tertiary: hsl(40, calc(24% * var(--saturation-factor)), 10.5%);
+	--background-channel-header: hsl(40, calc(24% * var(--saturation-factor)), 9.2%);
+	--guild-list-foreground: hsl(40, calc(24% * var(--saturation-factor)), 10%);
+	--background-header-secondary: hsl(40, calc(24% * var(--saturation-factor)), 12.2%);
+	--background-header-primary: hsl(40, calc(24% * var(--saturation-factor)), 12.2%);
+	--background-textarea: hsl(40, calc(24% * var(--saturation-factor)), 8.4%);
+	--background-header-primary-hover: hsl(40, calc(24% * var(--saturation-factor)), 16.5%);
+	--guilds-layout-item-bg: hsl(40, calc(24% * var(--saturation-factor)), 10.5%);
+	--guild-badge-surface: var(--background-secondary);
+	--composer-surface-color: var(--background-secondary);
+	--form-surface-background: var(--background-secondary-alt);
+
+	/* warm ivory text */
+	--text-primary: hsl(43, calc(25% * var(--saturation-factor)), 94%);
+	--text-chat: hsl(43, calc(25% * var(--saturation-factor)), 92.5%);
+	--text-secondary: hsl(43, calc(22% * var(--saturation-factor)), 86%);
+	--text-chat-muted: hsl(43, calc(20% * var(--saturation-factor)), 78%);
+	--text-primary-muted: hsl(43, calc(20% * var(--saturation-factor)), 78%);
+	--text-tertiary: hsl(43, calc(18% * var(--saturation-factor)), 70%);
+	--text-tertiary-secondary: hsl(43, calc(18% * var(--saturation-factor)), 62%);
+	--text-tertiary-muted: hsl(43, calc(18% * var(--saturation-factor)), 58%);
+	--text-link: hsl(43, calc(92% * var(--saturation-factor)), 70%);
+
+	/* gold */
+	--brand-primary: hsl(43, calc(88% * var(--saturation-factor)), 52%);
+	--brand-secondary: hsl(40, calc(80% * var(--saturation-factor)), 42%);
+	--brand-primary-light: hsl(43, calc(100% * var(--saturation-factor)), 82%);
+	--brand-primary-fill: hsl(40, calc(60% * var(--saturation-factor)), 7%);
+	--brand-primary-shade: #000000;
+	--brand-primary-pressed: color-mix(in srgb, var(--brand-primary) 90%, var(--brand-primary-shade));
+	--brand-primary-foreground: hsl(43, calc(95% * var(--saturation-factor)), 68%);
+	--brand-primary-light-fill: hsl(40, calc(60% * var(--saturation-factor)), 8%);
+	--brand-tint: color-mix(in srgb, var(--brand-primary) 26%, var(--background-secondary) 74%);
+	--brand-tint-hover: color-mix(in srgb, var(--brand-primary) 38%, var(--background-secondary) 62%);
+	--brand-tint-border: var(--brand-primary);
+	--text-on-brand-primary: hsl(40, calc(60% * var(--saturation-factor)), 7%);
+	--text-on-brand-primary-light: hsl(40, calc(60% * var(--saturation-factor)), 8%);
+	--text-on-brand-tint: hsl(43, calc(90% * var(--saturation-factor)), 90%);
+	--accent-primary: var(--brand-primary);
+	--accent-info: var(--text-link);
+	--accent-purple: hsl(33, calc(70% * var(--saturation-factor)), 60%);
+	--plutonium: var(--brand-primary);
+	--plutonium-hover: var(--brand-secondary);
+	--plutonium-text: var(--text-on-brand-primary);
+	--plutonium-icon: hsl(43, calc(90% * var(--saturation-factor)), 55%);
+	--invite-verified-icon-color: var(--text-on-brand-primary);
+
+	/* status and alerts */
+	--status-online: hsl(150, calc(45% * var(--saturation-factor)), 50%);
+	--status-idle: hsl(43, calc(88% * var(--saturation-factor)), 58%);
+	--status-dnd: hsl(14, calc(80% * var(--saturation-factor)), 58%);
+	--status-offline: hsl(40, calc(12% * var(--saturation-factor)), 60%);
+	--status-danger: hsl(14, calc(80% * var(--saturation-factor)), 56%);
+	--status-warning: var(--status-idle);
+	--text-warning: hsl(43, calc(85% * var(--saturation-factor)), 66%);
+	--alert-note-color: var(--text-link);
+	--alert-tip-color: var(--status-online);
+	--alert-important-color: var(--accent-purple);
+	--alert-warning-color: var(--text-warning);
+	--alert-caution-color: hsl(14, calc(85% * var(--saturation-factor)), 62%);
+
+	/* modifiers and borders */
+	--panel-control-bg: color-mix(in srgb, var(--background-secondary-alt) 90%, hsl(40, calc(15% * var(--saturation-factor)), 0%) 10%);
+	--panel-control-border: hsla(43, calc(30% * var(--saturation-factor)), 60%, 0.4);
+	--panel-control-divider: hsla(43, calc(30% * var(--saturation-factor)), 50%, 0.32);
+	--panel-control-highlight: hsla(0, 0%, 100%, 0.05);
+	--background-modifier-hover: hsla(43, calc(30% * var(--saturation-factor)), 100%, 0.05);
+	--background-modifier-selected: hsla(43, calc(60% * var(--saturation-factor)), 60%, 0.14);
+	--background-modifier-accent: hsla(43, calc(45% * var(--saturation-factor)), 70%, 0.18);
+	--background-modifier-accent-focus: hsla(43, calc(45% * var(--saturation-factor)), 70%, 0.28);
+	--border-color: hsla(43, calc(45% * var(--saturation-factor)), 55%, 0.24);
+	--border-color-hover: hsla(43, calc(45% * var(--saturation-factor)), 62%, 0.38);
+	--border-color-focus: hsla(43, calc(95% * var(--saturation-factor)), 68%, 0.6);
+	--floating-surface-ring-color: hsla(43, calc(45% * var(--saturation-factor)), 60%, 0.35);
+	--floating-surface-ring-color-strong: hsla(43, calc(50% * var(--saturation-factor)), 65%, 0.6);
+	--focus-primary: hsl(43, calc(95% * var(--saturation-factor)), 65%);
+	--user-area-divider-color: color-mix(in srgb, var(--background-modifier-hover) 70%, transparent);
+	--scrollbar-thumb-bg: hsla(43, calc(30% * var(--saturation-factor)), 55%, 0.4);
+	--scrollbar-thumb-bg-hover: hsla(43, calc(30% * var(--saturation-factor)), 62%, 0.7);
+	--scrollbar-track-bg: transparent;
+
+	/* controls and buttons */
+	--control-button-normal-bg: transparent;
+	--control-button-normal-text: var(--text-primary-muted);
+	--control-button-hover-bg: hsl(40, calc(22% * var(--saturation-factor)), 15%);
+	--control-button-hover-text: var(--text-primary);
+	--control-button-active-bg: hsl(40, calc(22% * var(--saturation-factor)), 18%);
+	--control-button-active-text: var(--text-primary);
+	--control-button-danger-text: hsl(14, calc(82% * var(--saturation-factor)), 62%);
+	--control-button-danger-hover-bg: hsl(14, calc(55% * var(--saturation-factor)), 15%);
+	--interactive-muted: hsl(43, calc(15% * var(--saturation-factor)), 56%);
+	--interactive-active: hsl(43, calc(20% * var(--saturation-factor)), 95%);
+	--button-primary-fill: hsl(43, calc(88% * var(--saturation-factor)), 52%);
+	--button-primary-active-fill: hsl(40, calc(80% * var(--saturation-factor)), 42%);
+	--button-primary-text: hsl(40, calc(60% * var(--saturation-factor)), 7%);
+	--button-secondary-fill: hsla(43, calc(30% * var(--saturation-factor)), 100%, 0.06);
+	--button-secondary-active-fill: hsla(43, calc(30% * var(--saturation-factor)), 100%, 0.11);
+	--button-secondary-text: hsl(43, calc(25% * var(--saturation-factor)), 94%);
+	--button-secondary-active-text: var(--button-secondary-text);
+	--button-danger-fill: hsl(14, calc(80% * var(--saturation-factor)), 43%);
+	--button-danger-active-fill: hsl(14, calc(80% * var(--saturation-factor)), 37%);
+	--button-danger-text: #ffffff;
+	--button-danger-outline-border: 1px solid hsl(14, calc(80% * var(--saturation-factor)), 55%);
+	--button-danger-outline-text: #ffffff;
+	--button-danger-outline-active-fill: hsl(14, calc(80% * var(--saturation-factor)), 43%);
+	--button-danger-outline-active-border: transparent;
+	--button-ghost-text: hsl(43, calc(25% * var(--saturation-factor)), 94%);
+	--button-inverted-fill: hsl(43, calc(25% * var(--saturation-factor)), 94%);
+	--button-inverted-text: hsl(40, calc(22% * var(--saturation-factor)), 5%);
+	--button-outline-border: 1px solid hsla(43, 50%, 65%, 0.35);
+	--button-outline-text: hsl(43, calc(25% * var(--saturation-factor)), 94%);
+	--button-outline-active-fill: hsla(43, 50%, 60%, 0.16);
+	--button-outline-active-border: 1px solid hsla(43, 50%, 65%, 0.5);
+
+	/* code and markup */
+	--code-text: color-mix(in srgb, var(--text-secondary) 86%, hsl(43, calc(40% * var(--saturation-factor)), 88%) 14%);
+	--text-code: var(--code-text);
+	--code-muted: color-mix(in srgb, var(--text-code) 42%, var(--text-tertiary) 58%);
+	--code-inline-bg: color-mix(in srgb, var(--background-secondary-alt) 88%, var(--background-tertiary) 12%);
+	--bg-code: var(--code-inline-bg);
+	--code-block-bg: color-mix(in srgb, var(--background-secondary-alt) 92%, var(--background-primary) 8%);
+	--bg-code-block: var(--code-block-bg);
+	--code-block-border: color-mix(in srgb, var(--border-color) 90%, var(--text-code) 10%);
+	--code-block-highlight: color-mix(in srgb, var(--text-primary) 10%, transparent);
+	--text-selection: hsla(43, calc(88% * var(--saturation-factor)), 55%, 0.32);
+	--markup-mention-text: hsl(43, calc(95% * var(--saturation-factor)), 72%);
+	--markup-mention-fill: color-mix(in srgb, var(--markup-mention-text) 18%, transparent);
+	--markup-mention-border: hsla(43, calc(90% * var(--saturation-factor)), 60%, 0.4);
+	--markup-jump-link-text: var(--text-link);
+	--markup-jump-link-fill: color-mix(in srgb, var(--text-link) 12%, transparent);
+	--markup-jump-link-hover-fill: color-mix(in srgb, var(--text-link) 20%, transparent);
+	--markup-everyone-text: hsl(43, calc(85% * var(--saturation-factor)), 78%);
+	--markup-everyone-fill: color-mix(in srgb, hsl(43, calc(85% * var(--saturation-factor)), 78%) 18%, transparent);
+	--markup-everyone-border: hsla(43, calc(85% * var(--saturation-factor)), 78%, 0.3);
+	--markup-here-text: hsl(30, calc(80% * var(--saturation-factor)), 70%);
+	--markup-here-fill: color-mix(in srgb, hsl(30, calc(80% * var(--saturation-factor)), 70%) 18%, transparent);
+	--markup-here-border: hsla(30, calc(80% * var(--saturation-factor)), 70%, 0.3);
+	--markup-interactive-hover-text: var(--text-link);
+	--markup-interactive-hover-fill: color-mix(in srgb, var(--text-link) 30%, transparent);
+
+	/* alias tokens */
+	--bg-primary: var(--background-primary);
+	--bg-secondary: var(--background-secondary);
+	--bg-tertiary: var(--background-tertiary);
+	--bg-hover: var(--background-modifier-hover);
+	--bg-active: var(--background-modifier-selected);
+	--bg-blockquote: var(--background-secondary-alt);
+	--bg-table-header: var(--background-tertiary);
+	--bg-table-row-odd: var(--background-primary);
+	--bg-table-row-even: var(--background-secondary);
+	--accent-success: var(--status-online);
+	--accent-warning: var(--status-idle);
+	--accent-danger: var(--status-dnd);
+
+	/* instance custom CSS bridge (theme/veiled.css) */
+	--vl-ground: #080705;
+	--vl-panel: #0f0d0a;
+	--vl-panel2: #18150f;
+	--vl-panel3: #211d14;
+	--vl-ink: #f4f1ec;
+	--vl-ink2: #d2ccbc;
+	--vl-ink3: #a79c81;
+	--vl-pink: #e0b02a;
+	--vl-pinkhi: #f6cf6a;
+	--vl-cyan: #f3d27a;
+	--vl-violet: #d8ad5e;
+	--vl-acid: #f3e5bd;
+	--vl-amber: #f0b319;
+	--vl-grad: linear-gradient(90deg, #f6cf6a, #e0b02a 50%, #b8860b);
+	--vl-rule: rgba(216, 173, 94, 0.36);
+	--vl-rule-hi: rgba(246, 207, 106, 0.68);
+	--vl-cyan-rule: rgba(243, 210, 122, 0.55);
+	--vl-glow-p: 0 0 10px rgba(224, 176, 42, 0.6), 0 0 26px rgba(224, 176, 42, 0.3);
+	--vl-glow-c: 0 0 10px rgba(246, 207, 106, 0.5), 0 0 24px rgba(246, 207, 106, 0.22);
+	--vl-glow-v: 0 0 10px rgba(184, 134, 11, 0.5), 0 0 24px rgba(184, 134, 11, 0.22);
+	--vl-sel: linear-gradient(90deg, rgba(150, 105, 16, 0.92), rgba(58, 44, 12, 0.4));
+	--vl-in: rgba(243, 210, 122, 0.07);
+	--vl-in-pink: rgba(224, 176, 42, 0.16);
+	--vl-on-pink: #141006;
+}
+
+/* ---------------------------------------------- Stov: square corners + red skin */
+
+html.theme-stov [data-flx="app.sidebar-nav.fluxer-button.fluxer-button-icon"],
+html.theme-stov [data-flx="app.sidebar-nav.discovery-button.div--2"],
+html.theme-stov [data-flx="app.sidebar-nav.add-guild-button.div--2"],
+html.theme-stov [data-flx="app.sidebar-nav.download-button.div--2"],
+html.theme-stov [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"],
+html.theme-stov [data-flx="app.generic-channel-item.long-pressable.click"],
+html.theme-stov [data-flx="app.user-area.user-area-inner.section"],
+html.theme-stov [data-flx="channel.lexical-channel-textarea-content.textarea-outer"],
+html.theme-stov [data-flx="channel.user-message.message-content--2"],
+html.theme-stov [data-flx="app.modal.surface"],
+html.theme-stov [data-flx="auth.flow.auth-card-container.div--2"],
+html.theme-stov [data-flx="auth.flow.auth-login-core.auth-login-method-picker.button.email"],
+html.theme-stov [data-flx="auth.flow.auth-login-core.auth-login-method-picker.button.passkey"],
+html.theme-stov [data-flx="auth.flow.auth-router-link.router-link"],
+html.theme-stov [data-flx="channel.message-reactions.message-reaction-item.reaction-button.click"],
+html.theme-stov [data-flx="channel.message-reactions.add-reaction-button"],
+html.theme-stov [data-flx="channel.unread-divider-slot.span"] {
+	border-radius: 0 !important;
+}
+
+html.theme-stov [data-flx="app.guilds-layout.render-guild-navigation-list-item.listitem"] [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"],
+html.theme-stov [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"] {
+	border-radius: 0 !important;
+	background: linear-gradient(135deg, #a4141f, #4f0c12) !important;
+	color: #f3e4e4 !important;
+	box-shadow: 0 0 12px rgba(186, 23, 34, 0.4) !important;
+}
+
+html.theme-stov [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-list-item.click"][aria-current="page"] [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"] {
+	box-shadow: 0 0 18px rgba(200, 24, 38, 0.75), 0 0 4px rgba(200, 24, 38, 0.9) !important;
+}
+
+html.theme-stov [data-flx="app.generic-channel-item.long-pressable.click"]:has([aria-current="page"]) {
+	box-shadow: 0 0 18px rgba(186, 23, 34, 0.45) !important;
+}
+
+html.theme-stov [data-flx="app.settings-modal-layout.settings-modal-sidebar-item.button"][aria-selected="true"] {
+	background: linear-gradient(90deg, rgba(186, 23, 34, 0.3), rgba(141, 185, 171, 0.06)) !important;
+	box-shadow: inset 2px 0 0 var(--brand-primary), 0 0 14px rgba(186, 23, 34, 0.25) !important;
+}
+
+html.theme-stov [data-flx="auth.flow.auth-login-core.auth-login-method-picker.button.email"] {
+	box-shadow: 0 0 18px rgba(200, 24, 38, 0.5) !important;
+}
+
+html.theme-stov [data-flx="app.app.app-wrapper.app-container"] {
+	background: radial-gradient(900px 420px at 50% -12%, rgba(186, 23, 34, 0.16), transparent 65%), var(--vl-ground);
+}
+
+html.theme-stov [data-flx="app.auth-shell.character-background"] {
+	background: radial-gradient(900px 560px at 50% 38%, rgba(186, 23, 34, 0.18), transparent 68%),
+		radial-gradient(700px 420px at 10% 90%, rgba(169, 218, 204, 0.08), transparent 70%),
+		radial-gradient(700px 420px at 90% 85%, rgba(141, 185, 171, 0.08), transparent 70%), var(--vl-ground) !important;
+}
+
+/* ------------------------------------------ Threap: black and gold, gold shimmer */
+
+html.theme-threap [data-flx="app.guilds-layout.render-guild-navigation-list-item.listitem"] [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"],
+html.theme-threap [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"] {
+	background: linear-gradient(135deg, #f6dc8a 0%, #d9a520 38%, #8a6410 62%, #e8bc45 100%) !important;
+	color: #1a1204 !important;
+	box-shadow: 0 0 12px rgba(217, 165, 32, 0.45) !important;
+}
+
+html.theme-threap [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"] [data-flx="guild.guild-acronym.text"] {
+	color: #1a1204 !important;
+	text-shadow: none;
+}
+
+html.theme-threap [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-list-item.click"][aria-current="page"] [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"] {
+	background: linear-gradient(110deg, #8a6410 0%, #f6dc8a 22%, #d9a520 42%, #ffe9ad 58%, #d9a520 74%, #8a6410 100%) !important;
+	background-size: 220% 220% !important;
+	animation: fluxer-threap-shimmer 5s linear infinite;
+	box-shadow: 0 0 16px rgba(230, 180, 34, 0.75), 0 0 4px rgba(255, 233, 173, 0.8) !important;
+}
+
+html.theme-threap [data-flx="app.user-area.user-area-inner.section"] [data-flx="ui.status-aware-avatar.avatar"] {
+	box-shadow: 0 0 0 0.125rem #e6b422, 0 0 0 0.25rem rgba(184, 134, 11, 0.35), 0 0 0.75rem rgba(230, 180, 34, 0.55);
+	animation: fluxer-threap-ring 2.8s ease-in-out infinite;
+}
+
+html.theme-stov [data-flx="channel.channel-welcome-section.heading"],
+html.theme-stov [data-flx="app.guild-header.guild-name"],
+html.theme-stov [data-flx="auth.components.auth-brand-panel.wordmark"] {
+	filter: drop-shadow(0 0 9px rgba(186, 23, 34, 0.45));
+}
+
+html.theme-threap [data-flx="channel.channel-welcome-section.heading"],
+html.theme-threap [data-flx="app.guild-header.guild-name"],
+html.theme-threap [data-flx="auth.components.auth-brand-panel.wordmark"] {
+	filter: drop-shadow(0 0 9px rgba(224, 176, 42, 0.45));
+}
+
+html.theme-stov [data-flx="channel.lexical-channel-textarea-content.textarea-outer"] {
+	box-shadow: inset 0 0 0 1px var(--brand-primary), 0 0 16px rgba(186, 23, 34, 0.3) !important;
+}
+
+html.theme-stov [data-flx="channel.lexical-channel-textarea-content.textarea-outer"]:focus-within {
+	box-shadow: inset 0 0 0 1.5px var(--brand-primary-light), 0 0 18px rgba(186, 23, 34, 0.4) !important;
+}
+
+html.theme-threap [data-flx="channel.lexical-channel-textarea-content.textarea-outer"] {
+	box-shadow: inset 0 0 0 1px var(--brand-primary), 0 0 16px rgba(224, 176, 42, 0.3) !important;
+}
+
+html.theme-threap [data-flx="channel.lexical-channel-textarea-content.textarea-outer"]:focus-within {
+	box-shadow: inset 0 0 0 1.5px var(--brand-primary-light), 0 0 18px rgba(224, 176, 42, 0.4) !important;
+}
+
+html.theme-stov [data-flx="channel.channel-chat-layout.messages-area"] {
+	background-image: linear-gradient(180deg, rgba(186, 23, 34, 0.09), transparent 42%);
+}
+
+html.theme-threap [data-flx="channel.channel-chat-layout.messages-area"] {
+	background-image: linear-gradient(180deg, rgba(224, 176, 42, 0.08), transparent 42%);
+}
+
+html.theme-stov [data-flx="app.user-area.user-area-inner.section"] {
+	box-shadow: inset 0 0 0 1px var(--vl-rule), 0 0 14px rgba(186, 23, 34, 0.2) !important;
+}
+
+html.theme-threap [data-flx="app.user-area.user-area-inner.section"] {
+	box-shadow: inset 0 0 0 1px var(--vl-rule), 0 0 14px rgba(224, 176, 42, 0.2) !important;
+}
+
+html.theme-threap [data-flx="app.generic-channel-item.long-pressable.click"]:has([aria-current="page"]) {
+	box-shadow: 0 0 18px rgba(217, 165, 32, 0.45) !important;
+}
+
+html.theme-threap [data-flx="app.settings-modal-layout.settings-modal-sidebar-item.button"][aria-selected="true"] {
+	background: linear-gradient(90deg, rgba(230, 180, 34, 0.26), rgba(184, 134, 11, 0.06)) !important;
+	box-shadow: inset 2px 0 0 var(--brand-primary), 0 0 14px rgba(230, 180, 34, 0.22) !important;
+}
+
+html.theme-threap [data-flx="auth.flow.auth-login-core.auth-login-method-picker.button.email"] {
+	box-shadow: 0 0 18px rgba(230, 180, 34, 0.5) !important;
+}
+
+html.theme-threap [data-flx="app.app.app-wrapper.app-container"] {
+	background: radial-gradient(900px 420px at 50% -12%, rgba(217, 165, 32, 0.14), transparent 65%), var(--vl-ground);
+}
+
+html.theme-threap [data-flx="app.auth-shell.character-background"] {
+	background: radial-gradient(900px 560px at 50% 38%, rgba(220, 168, 38, 0.17), transparent 68%),
+		radial-gradient(700px 420px at 10% 90%, rgba(246, 207, 106, 0.07), transparent 70%),
+		radial-gradient(700px 420px at 90% 85%, rgba(184, 134, 11, 0.1), transparent 70%), var(--vl-ground) !important;
+}
+
+@keyframes fluxer-threap-shimmer {
+	0% {
+		background-position: 0% 50%;
+	}
+	100% {
+		background-position: 200% 50%;
+	}
+}
+
+@keyframes fluxer-threap-ring {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0.125rem #e6b422, 0 0 0 0.25rem rgba(184, 134, 11, 0.35), 0 0 0.75rem rgba(230, 180, 34, 0.55);
+	}
+	50% {
+		box-shadow: 0 0 0 0.125rem #ffe9ad, 0 0 0 0.3125rem rgba(230, 180, 34, 0.45), 0 0 1.25rem rgba(246, 207, 106, 0.7);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.theme-threap [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-list-item.click"][aria-current="page"] [data-flx="app.sidebar-nav.guild-list-item-presentation.guild-icon"],
+	html.theme-threap [data-flx="app.user-area.user-area-inner.section"] [data-flx="ui.status-aware-avatar.avatar"] {
+		animation: none !important;
+	}
+}

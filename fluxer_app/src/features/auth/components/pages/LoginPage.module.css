@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.link {
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.link:hover {
+	color: var(--text-primary);
+	text-decoration: underline;
+}
+
+.ssoButtonLabel {
+	display: -webkit-box;
+	min-width: 0;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	white-space: normal;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	line-clamp: 1;
+}
+
+.ssoOpenApp {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-block-size: 2.75rem;
+	padding-inline: 1.5rem;
+	border-radius: 0.5rem;
+	background: var(--brand-primary);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ssoOpenApp:hover {
+	background: var(--brand-primary-dark, var(--brand-primary));
+}

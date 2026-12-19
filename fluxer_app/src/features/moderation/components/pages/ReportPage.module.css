@@ -1,0 +1,115 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.page {
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.cardBody {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	width: 100%;
+	min-height: 0.0625rem;
+}
+
+.description {
+	margin: 0.2rem 0 0;
+	font-size: 0.95rem;
+	line-height: 1.45rem;
+	color: var(--text-secondary);
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	align-items: stretch;
+}
+
+.helperText {
+	font-size: 0.8rem;
+	color: var(--text-primary-muted);
+}
+
+.mainColumn {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	width: 100%;
+	margin: 0;
+}
+
+.answers {
+	display: flex;
+	align-self: stretch;
+	align-items: flex-start;
+	gap: 1rem;
+	inline-size: 100%;
+	box-sizing: border-box;
+	margin-block-start: 1.5rem;
+	padding: 0 0 0.75rem;
+	border: 0;
+	border-block-end: 0.0625rem solid var(--auth-divider, var(--background-modifier-accent));
+}
+
+.answersText {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-width: 0;
+}
+
+.answersText :is(ol, ul) {
+	margin: 0;
+}
+
+.answers > :last-child {
+	flex: 0 0 auto;
+	margin-inline-start: auto;
+	font-size: 0.875rem;
+	line-height: 1.125rem;
+}
+
+.answers > :last-child button {
+	line-height: 1.125rem;
+}
+
+.answersHeading {
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.125rem;
+	font-weight: 500;
+	color: var(--auth-quiet-text, var(--text-tertiary));
+}
+
+.answers [data-flx='ui.timeline-list.timeline-list.item'] {
+	padding-inline-start: 0;
+	color: var(--auth-text-secondary, var(--text-secondary));
+}
+
+.answers [data-flx='ui.timeline-list.timeline-list.item']::before,
+.answers [data-flx='ui.timeline-list.timeline-list.item']::after {
+	content: none;
+}
+
+:global(flx-auth-step) .helperText {
+	display: block;
+	max-inline-size: none;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	color: var(--auth-text-secondary);
+	text-wrap: pretty;
+}
+
+:global(flx-auth-step) .description {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	text-wrap: pretty;
+}

@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.contentSection {
+	min-height: 0;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding-top: 0.5rem;
+	padding-inline-start: 1rem;
+	padding-inline-end: 1rem;
+}
+
+.contentSectionWebhook {
+	padding-bottom: 1rem;
+}

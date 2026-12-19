@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.instanceSection {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}

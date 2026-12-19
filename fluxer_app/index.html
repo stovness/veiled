@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Veiled</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content, maximum-scale=1">
+<meta name="description" content="Veiled is a free and open source instant messaging and VoIP chat app built for friends, groups, and communities.">
+<link rel="preconnect" href="{{STATIC_CDN_ENDPOINT}}">
+<link rel="preconnect" href="{{STATIC_CDN_ENDPOINT}}" crossorigin>
+<link rel="preconnect" href="{{MEDIA_ENDPOINT}}">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="{{STATIC_CDN_ENDPOINT}}/web/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{{STATIC_CDN_ENDPOINT}}/web/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Veiled">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#07050f">
+<meta name="darkreader-lock">
+<meta name="msapplication-navbutton-color" content="#ff3ea5">
+<meta name="msapplication-TileColor" content="#ff3ea5">
+<meta name="format-detection" content="telephone=no">
+<meta name="display" content="standalone">
+<link rel="expect" href="#fluxer-boot-end" blocking="render">
+<script data-inline-script="root-redirect"></script>
+<script data-inline-script="theme"></script>
+<script data-inline-script="zoom"></script>
+<script data-inline-script="preboot-gateway"></script>
+<script data-inline-script="boot-state"></script>
+<script data-inline-script="entry-recovery"></script>
+</head>
+<body>
+<div id="root"></div>
+<template id="fluxer-kage-splash">
+<div class="fluxer-boot-kage" aria-hidden="true">
+<div class="fluxer-boot-kage-bar"><span class="fluxer-boot-kage-dots"><i></i><i></i><i></i></span><span class="fluxer-boot-kage-name">kage.txt</span><span class="fluxer-boot-kage-meta">awake</span></div>
+<div class="fluxer-boot-kage-body">
+<pre class="fluxer-boot-kage-art fluxer-boot-kage-art-big">                         <i class="fluxer-boot-kage-o">__..--~~""7</i>
+                  <i class="fluxer-boot-kage-o">__.--~~</i><i class="fluxer-boot-kage-f">:::::::</i><i class="fluxer-boot-kage-o">_.-'</i>
+          <i class="fluxer-boot-kage-o">__..--~~</i><i class="fluxer-boot-kage-f">::::::::::::</i><i class="fluxer-boot-kage-o">.-'</i>
+       <i class="fluxer-boot-kage-o">.-'</i><i class="fluxer-boot-kage-f">::::::::::::::::::::</i><i class="fluxer-boot-kage-o">'-.</i>
+     <i class="fluxer-boot-kage-o">.'</i><i class="fluxer-boot-kage-f">::::::::</i><i class="fluxer-boot-kage-b">.-~"""""~-.</i><i class="fluxer-boot-kage-f">::::::</i><i class="fluxer-boot-kage-o">'.</i>
+   <i class="fluxer-boot-kage-o">.'</i><i class="fluxer-boot-kage-f">::::::</i><i class="fluxer-boot-kage-b">.-'</i>             <i class="fluxer-boot-kage-b">'-.</i><i class="fluxer-boot-kage-f">:::::</i><i class="fluxer-boot-kage-o">'.</i>
+  <i class="fluxer-boot-kage-o">/</i><i class="fluxer-boot-kage-f">:::::::</i><i class="fluxer-boot-kage-b">/</i>                   <i class="fluxer-boot-kage-b">\</i><i class="fluxer-boot-kage-f">::::::</i><i class="fluxer-boot-kage-o">\</i>
+ <i class="fluxer-boot-kage-o">;</i><i class="fluxer-boot-kage-f">:::::::</i><i class="fluxer-boot-kage-b">;</i>                     <i class="fluxer-boot-kage-b">;</i><i class="fluxer-boot-kage-f">::::::</i><i class="fluxer-boot-kage-o">;</i>
+ <i class="fluxer-boot-kage-o">|</i><i class="fluxer-boot-kage-f">::::::</i><i class="fluxer-boot-kage-b">|</i>  <i class="fluxer-boot-kage-e fluxer-boot-kage-eye fluxer-boot-kage-eye">`=-.._</i>       <i class="fluxer-boot-kage-e fluxer-boot-kage-eye fluxer-boot-kage-eye">_..-='</i>  <i class="fluxer-boot-kage-b">|</i><i class="fluxer-boot-kage-f">:::::</i><i class="fluxer-boot-kage-o">|</i>
+ <i class="fluxer-boot-kage-o">|</i><i class="fluxer-boot-kage-f">::::::</i><i class="fluxer-boot-kage-v">\\</i>   <i class="fluxer-boot-kage-e fluxer-boot-kage-eye fluxer-boot-kage-eye">'"==-</i>     <i class="fluxer-boot-kage-e fluxer-boot-kage-eye fluxer-boot-kage-eye">-=="'</i>   <i class="fluxer-boot-kage-v">//</i><i class="fluxer-boot-kage-f">:::::</i><i class="fluxer-boot-kage-o">|</i>
+ <i class="fluxer-boot-kage-o">|</i><i class="fluxer-boot-kage-f">::::::::</i><i class="fluxer-boot-kage-v">\\</i>                 <i class="fluxer-boot-kage-v">//</i><i class="fluxer-boot-kage-f">:::::::</i><i class="fluxer-boot-kage-o">|</i>
+  <i class="fluxer-boot-kage-o">\</i><i class="fluxer-boot-kage-f">::::::::::</i><i class="fluxer-boot-kage-v">\\</i>           <i class="fluxer-boot-kage-v">//</i><i class="fluxer-boot-kage-f">:::::::::</i><i class="fluxer-boot-kage-o">/</i>
+   <i class="fluxer-boot-kage-o">\</i><i class="fluxer-boot-kage-f">::::::::::::</i><i class="fluxer-boot-kage-v">\\</i>     <i class="fluxer-boot-kage-v">//</i><i class="fluxer-boot-kage-f">:::::::::::</i><i class="fluxer-boot-kage-o">/</i>
+    <i class="fluxer-boot-kage-o">'.</i><i class="fluxer-boot-kage-f">::::::::::::</i><i class="fluxer-boot-kage-v">\\</i> <i class="fluxer-boot-kage-v">//</i><i class="fluxer-boot-kage-f">:::::::::::</i><i class="fluxer-boot-kage-o">.'</i>
+      <i class="fluxer-boot-kage-o">'-.</i><i class="fluxer-boot-kage-f">:::::::::::</i><i class="fluxer-boot-kage-v">V</i><i class="fluxer-boot-kage-f">:::::::::::</i><i class="fluxer-boot-kage-o">.</i><i class="fluxer-boot-kage-sc">-'_.-~~-._</i>   <i class="fluxer-boot-kage-sc">_</i>
+         <i class="fluxer-boot-kage-o">'--..</i><i class="fluxer-boot-kage-f">:::::::::::::::</i><i class="fluxer-boot-kage-o">..</i><i class="fluxer-boot-kage-sc">--~~~~~~~~~~~&gt;-'</i>
+              <i class="fluxer-boot-kage-o">''''-------''''</i>        <i class="fluxer-boot-kage-sc">'~~~-'</i></pre>
+<pre class="fluxer-boot-kage-art fluxer-boot-kage-art-mini">          <i class="fluxer-boot-kage-o">__.-~"7</i>
+     <i class="fluxer-boot-kage-o">.-'</i><i class="fluxer-boot-kage-f">::::::::::</i><i class="fluxer-boot-kage-o">'.</i>
+   <i class="fluxer-boot-kage-o">.'</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-b">.---.</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-o">'.</i>
+  <i class="fluxer-boot-kage-o">/</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-b">.'</i>     <i class="fluxer-boot-kage-b">'.</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-o">\</i>
+ <i class="fluxer-boot-kage-o">|</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-b">/</i> <i class="fluxer-boot-kage-e fluxer-boot-kage-eye fluxer-boot-kage-eye">`=-</i> <i class="fluxer-boot-kage-e fluxer-boot-kage-eye fluxer-boot-kage-eye">-='</i> <i class="fluxer-boot-kage-b">\</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-o">|</i>
+ <i class="fluxer-boot-kage-o">|</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-v">\\</i>       <i class="fluxer-boot-kage-v">//</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-o">|</i>
+  <i class="fluxer-boot-kage-o">\</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-v">\\</i>     <i class="fluxer-boot-kage-v">//</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-o">/</i>
+   <i class="fluxer-boot-kage-o">'.</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-v">\\</i> <i class="fluxer-boot-kage-v">//</i><i class="fluxer-boot-kage-f">::::</i><i class="fluxer-boot-kage-o">.'</i>
+     <i class="fluxer-boot-kage-o">'-.</i><i class="fluxer-boot-kage-f">:::</i><i class="fluxer-boot-kage-v">V</i><i class="fluxer-boot-kage-f">:::</i><i class="fluxer-boot-kage-o">.-'</i></pre>
+<div class="fluxer-boot-kage-say">hi. i keep secrets.<span class="fluxer-boot-kage-caret"></span></div>
+<div class="fluxer-boot-kage-boot">veiled // booting</div>
+</div>
+</div>
+</template>
+<script data-inline-script="boot-shell"></script>
+<div id="fluxer-boot-end" hidden></div>
+<noscript>JavaScript is required to use this application.</noscript>
+</body>
+</html>

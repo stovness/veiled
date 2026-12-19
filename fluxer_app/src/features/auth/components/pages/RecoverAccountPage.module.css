@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+.keyInput {
+	font-family: var(--font-mono, ui-monospace, monospace);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+@container app-viewport (max-width: 30rem) {
+	.keyInput {
+		font-size: 0.75rem;
+		letter-spacing: 0;
+	}
+}
