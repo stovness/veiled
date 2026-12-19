@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Veiled branding layer. Loaded after globals.css in src/index.tsx.
+ * Font + palette variables only: the look itself is the instance custom CSS in
+ * theme/veiled.css (scripts/veiled-theme-apply.sh), so this file stays tiny and
+ * upstream rebases cleanly. Do not add element rules here; h1-h4/usernames overlap. */
+
+@font-face {
+	font-family: 'VT323';
+	src: url('../media/fonts/vt323-latin-400-normal.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	/* Veiled palette (from the old veiled.contact site, assets/css/veiled.css). */
+	--veiled-ground: #07050f;
+	--veiled-panel: #0e0a1d;
+	--veiled-panel-2: #160f2e;
+	--veiled-panel-3: #1f1640;
+	--veiled-ink: #f6f1ff;
+	--veiled-ink-2: #bdb2e6;
+	--veiled-ink-3: #7c70a8;
+	--veiled-pink: #ff3ea5;
+	--veiled-pink-hi: #ff7cc4;
+	--veiled-cyan: #22f3ff;
+	--veiled-violet: #a259ff;
+	--veiled-acid: #f4ff52;
+	--veiled-amber: #ffa53d;
+	--veiled-grad: linear-gradient(90deg, #22f3ff, #a259ff 50%, #ff3ea5);
+
+	--font-veiled-accent: 'VT323', 'Fluxer Mono', monospace;
+}

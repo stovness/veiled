@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Veiled wordmark: lowercase "veiled" in VT323 (SIL OFL 1.1, see veiled.css). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" fill="none">
+  <text x="6" y="180" font-family="VT323, 'Fluxer Mono', monospace" font-size="230" letter-spacing="4" fill="currentColor">veiled</text>
+</svg>

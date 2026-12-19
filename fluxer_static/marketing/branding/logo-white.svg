@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <style>
+    .k-hood{fill:#ffffff;stroke:transparent}
+    .k-lining{fill:#ffffff}
+    .k-void{fill:#ffffff}
+    .k-v{stroke:#ffffff}
+    .k-eye{fill:#ffffff}
+    @media (prefers-color-scheme:dark){
+      .k-hood{fill:#2B3644;stroke:#435262}
+      .k-lining{fill:#ffffff}
+      .k-void{fill:#04070A}
+      .k-v{stroke:#D9A45B}
+      .k-eye{fill:#FFD9A0}
+    }
+  </style>
+  <path class="k-hood" fill="#ffffff" stroke="transparent" stroke-width="4" stroke-linejoin="round" d="M8 54C8 28 24 8 46 8.4C56 2 68 0 82 2C74 6 69 11 66 15.5C82 22 92 36 92 54C92 80 74 94 50 94C26 94 8 80 8 54Z"/>
+  <path class="k-lining" fill="#ffffff" d="M24 54C24 34 35 22 50 21C65 22 76 34 76 54L50 84Z"/>
+  <path class="k-void" fill="#ffffff" d="M27 54C27 36 37 25 50 24C63 25 73 36 73 54L50 80Z"/>
+  <path class="k-v" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M27 54L50 80L73 54"/>
+  <g class="k-eye" fill="#ffffff"><path d="M30 46L46 52.5L43 58L32.5 54Z"/><path d="M70 46L54 52.5L57 58L67.5 54Z"/></g>
+</svg>
